@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给你的一份圣诞礼物</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 62%,#233c31,#0b201b 52%,#07130f);color:#f9e7c7;font-family:system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{width:min(100%,42rem);padding:2rem 1rem;position:relative}
+h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(2rem,7vw,4rem);font-weight:400;margin:0;letter-spacing:.06em}
+p{line-height:1.65}
+.stage{height:325px;margin:auto;position:relative;isolation:isolate}
+.gift{position:relative;width:var(--width);height:var(--height);background:linear-gradient(105deg,var(--light),var(--dark));border-radius:0 0 9px 9px;box-shadow:0 19px 40px #0009;cursor:pointer;border:0;overflow:visible}
+.gift::after,.lid::after{content:"";position:absolute;inset:0 41%;background:linear-gradient(90deg,#b9823d,#ffe2a0,#c2904c)}
+.lid{position:absolute;z-index:2;top:-14px;left:-7px;right:-7px;height:30px;background:linear-gradient(100deg,var(--light),var(--dark));border-radius:6px;box-shadow:0 5px 10px #4008;transition:transform .7s,opacity .7s}
+.bow{position:absolute;bottom:25px;left:50%;width:70px;height:25px;translate:-50%;display:flex}
+.bow i{width:35px;height:25px;border:6px solid #f1c478;border-radius:75% 75% 10% 75%;transform:rotate(15deg)}
+.bow i+i{scale:-1 1}
+.card{position:absolute;z-index:5;left:50%;bottom:77px;width:min(92%,330px);padding:1.05rem;color:#662431;background:#fff0d2;border:5px double #b78651;border-radius:5px;transform:translate(-50%,22px) scale(.55);opacity:0;transition:transform .75s,opacity .55s;pointer-events:none}
+.card strong{font:italic 1.6rem Georgia,serif}
+.card p{margin:.45rem 0 0}
+.signature{display:block;margin-top:.55rem;text-align:right;font:italic 1rem Georgia,serif}
+.open .gift.selected .lid{transform:translate(96px,-87px) rotate(30deg);opacity:0}
+.open .card{transform:translate(-50%,-110px) scale(1);opacity:1}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem}
+button{font:inherit;cursor:pointer}
+.actions button{padding:.65em 1em;border:1px solid #daba7e;background:#eed29b;color:#242517;border-radius:999px}
+.actions button+button{background:#13291f;color:#f9e7c7}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+#status{font-size:.88rem;min-height:1.5em;color:#e2d0a9}
+video{width:100px;border:1px solid #daba7e;border-radius:8px;transform:scaleX(-1)}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff5de;opacity:.65;animation:fall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes fall{to{transform:translate(40px,105vh)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.presents{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,5vw,34px)}
+.gift{--width:clamp(64px,21vw,128px);--height:82px;--light:#c53443;--dark:#761326;transition:translate .25s,opacity .25s}
+.gift:nth-child(2){--height:103px;--light:#458967;--dark:#124b39}
+.gift:nth-child(3){--height:73px;--light:#b37b49;--dark:#743929}
+.gift.selected{outline:2px solid #ffe5a2;outline-offset:6px;translate:0 -7px}
+.open .gift:not(.selected){opacity:.5}
+.tree{position:absolute;width:155px;height:248px;left:50%;bottom:44px;translate:-50%;opacity:.75;z-index:-1}
+.garland{width:min(90%,480px);height:26px;border-bottom:1px solid #ad945e;border-radius:0 0 50% 50%;margin:0 auto 1.1rem;display:flex;justify-content:space-evenly;align-items:flex-end}
+.garland i{width:7px;height:10px;border-radius:50%;background:#ffdc95;box-shadow:0 0 12px #ffce72;translate:0 5px}
+.garland i:nth-child(3n){background:#df766b;box-shadow:0 0 12px #f06f62}
+.garland i:nth-child(3n+1){background:#96dcb6;box-shadow:0 0 12px #87e6ae}
+.instructions{font-size:.94rem;color:#ebd2a8;margin:.65rem 0 0}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1>给你的一份圣诞礼物</h1>
+<p class="instructions">伸出食指选礼盒，再用拇指和食指捏一下拆开。</p>
+<div class="stage" id="stage">
+<svg class="tree" viewBox="0 0 150 240" aria-hidden="true">
+<path fill="#eecb75" d="m75 0 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"/>
+<path fill="#325d48" d="M75 22 39 87h16L24 133h20L6 190h138l-38-57h20L95 87h16z"/>
+<path fill="#714938" d="M66 190h18v33H66z"/>
+<path d="M52 72q19 17 54 5M36 114q39 22 83 4M21 169q54 19 105-5" stroke="#ddba70" fill="none" stroke-width="2"/>
+<g fill="#f3c77e"><circle cx="70" cy="54" r="3"/><circle cx="63" cy="107" r="4"/><circle cx="91" cy="147" r="4"/><circle cx="39" cy="156" r="3"/></g>
+<g fill="#e57d72"><circle cx="85" cy="79" r="4"/><circle cx="78" cy="138" r="4"/><circle cx="111" cy="168" r="4"/></g>
+</svg>
+<div class="card" id="card" aria-hidden="true"><strong>Merry Christmas!</strong><p id="wish"></p><span class="signature">— vivi</span></div>
+<div class="presents" role="group" aria-label="选择礼盒">
+<button type="button" class="gift" aria-label="红色礼盒" aria-pressed="false"><span class="lid"><span class="bow"><i></i><i></i></span></span></button>
+<button type="button" class="gift" aria-label="绿色礼盒" aria-pressed="false"><span class="lid"><span class="bow"><i></i><i></i></span></span></button>
+<button type="button" class="gift" aria-label="金色礼盒" aria-pressed="false"><span class="lid"><span class="bow"><i></i><i></i></span></span></button>
+</div>
+</div>
+<div class="actions"><button id="toggle" disabled>拆开所选礼盒</button><button id="camera">开启手势</button></div>
+<p id="status" role="status">点击选择礼盒，或开启摄像头使用手势。</p>
+<video id="preview" playsinline muted hidden aria-label="摄像头预览"></video>
+</main>
+<script type="module">
+const byId = id => document.getElementById(id);
+const stage = byId('stage'), card = byId('card'), gifts = [...document.querySelectorAll('.gift')];
+const toggle = byId('toggle'), camera = byId('camera'), status = byId('status'), preview = byId('preview');
+const wishes = [
+  '愿你的冬天有暖灯、有好消息，也有值得期待的小惊喜。',
+  '愿今夜的星光，替我把一句圣诞快乐送到你窗前。',
+  '愿你有热可可暖手，也有人惦记你冷不冷。',
+  '愿你忙碌有收获，休息无负担，醒来有好心情。',
+  '愿这个冬天，有人陪你看雪，也有人等你回家。',
+  '愿你惦记的人平安，等待的好消息如期而至。',
+  '愿你在平凡的日子里，也总能找到一件值得开心的小事。',
+  '愿今年没来得及实现的小愿望，明年都能慢慢发芽。',
+  '愿往后的日子里，烦恼像雪融化，快乐像彩灯亮起。',
+  '愿你每一次出发都有勇气，每一次回家都有暖意。',
+  '愿你收到喜欢的礼物，也可以大方送自己一份。',
+  '愿你的圣诞有好吃的、好听的，还有笑到停不下来的时刻。'
+];
+let opened = false, stream, landmarker, frame, lastVideoTime = -1;
+let selected = -1, candidate = -1, since = 0, pinched = false;
+let remaining = [];
+const snow = document.querySelector('.snow');
+for (let n = 0; n < 38; n++) {
+  const flake = document.createElement('i');
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.setProperty('--s', 2 + Math.random() * 4 + 'px');
+  flake.style.setProperty('--t', 7 + Math.random() * 13 + 's');
+  flake.style.setProperty('--d', -Math.random() * 20 + 's');
+  snow.append(flake);
+}
+function selectGift(index) {
+  selected = index;
+  gifts.forEach((gift, i) => {
+    gift.classList.toggle('selected', i === index);
+    gift.setAttribute('aria-pressed', String(i === index));
+  });
+  toggle.disabled = index < 0;
+  status.textContent = index < 0 ? '请选择一个礼盒。' :
+    '已选中' + gifts[index].getAttribute('aria-label') + '。捏合手指或点击「拆开所选礼盒」。';
+}
+function setOpened(value) {
+  opened = value;
+  stage.classList.toggle('open', opened);
+  card.setAttribute('aria-hidden', String(!opened));
+  gifts.forEach(gift => { gift.disabled = opened; });
+  toggle.textContent = opened ? '再选一个' : '拆开所选礼盒';
+  if (opened) {
+    if (!remaining.length) remaining = [...wishes];
+    const [wish] = remaining.splice(Math.floor(Math.random() * remaining.length), 1);
+    byId('wish').textContent = wish;
+    status.textContent = wish;
+  } else {
+    candidate = -1;
+    selectGift(-1);
+    if (!stream) gifts[0].focus();
+  }
+}
+gifts.forEach((gift, index) => {
+  gift.onclick = () => {
+    if (selected === index) {
+      setOpened(true);
+      toggle.focus();
+    } else selectGift(index);
+  };
+});
+toggle.onclick = () => setOpened(!opened);
+function stopCamera() {
+  cancelAnimationFrame(frame);
+  stream?.getTracks().forEach(track => track.stop());
+  stream = undefined;
+  preview.srcObject = null;
+  preview.hidden = true;
+  candidate = -1;
+  pinched = false;
+  lastVideoTime = -1;
+  camera.textContent = '开启手势';
+}
+function detect() {
+  if (!stream) return;
+  if (preview.readyState >= 2 && preview.currentTime !== lastVideoTime) {
+    lastVideoTime = preview.currentTime;
+    const now = performance.now();
+    const hand = landmarker.detectForVideo(preview, now).landmarks[0];
+    if (hand) {
+      const distance = (a, b) => Math.hypot(hand[a].x - hand[b].x, hand[a].y - hand[b].y);
+      const palm = Math.max(distance(0, 9), .001);
+      const pinch = distance(4, 8) / palm;
+      const closed = pinch < (pinched ? .48 : .32);
+      if (closed && !pinched && !opened && selected >= 0) setOpened(true);
+      if (!opened && !closed && pinch > .56 && distance(0, 8) > 1.55 * palm) {
+        const index = Math.max(0, Math.min(2, Math.floor((1 - hand[8].x) * 3)));
+        if (index !== candidate) {
+          candidate = index;
+          since = now;
+        } else if (index !== selected && now - since >= 350) selectGift(index);
+      } else candidate = -1;
+      pinched = closed;
+    } else candidate = -1;
+  }
+  frame = requestAnimationFrame(detect);
+}
+camera.onclick = async () => {
+  if (stream) {
+    stopCamera();
+    status.textContent = '摄像头已关闭。点击礼盒也可以拆开。';
+    return;
+  }
+  camera.disabled = true;
+  status.textContent = '正在开启摄像头并加载手势识别…';
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:false});
+    preview.srcObject = stream;
+    await preview.play();
+    if (!landmarker) {
+      const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
+      const {HandLandmarker, FilesetResolver} = await import(base + '/vision_bundle.mjs');
+      landmarker = await HandLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(base + '/wasm'), {
+        baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},
+        runningMode:'VIDEO', numHands:1
+      });
+    }
+    preview.hidden = false;
+    camera.textContent = '关闭摄像头';
+    status.textContent = opened ? '点「再选一个」继续拆礼盒。' : '将食指移向画面的左、中、右区域，停一下选定，再捏合拆开。';
+    detect();
+  } catch {
+    stopCamera();
+    status.textContent = '手势暂时不可用。请检查摄像头权限和网络，或点击礼盒拆开。';
+  } finally { camera.disabled = false; }
+};
+window.addEventListener('pagehide', stopCamera);
+</script>
+</body>
+</html>
